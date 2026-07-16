@@ -1,0 +1,132 @@
+% !TEX program = xelatex
+% =============================================================================
+%  中文默认数学建模论文 LaTeX 模板
+%  基于 Mrite 项目 format.cls 精华组件 + MathModelAgent 目录架构
+%
+%  字体依赖（正文宋体 / 标题黑体 / 强调楷体）：
+%    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
+%    - 本模板默认使用 ctex 的 fontset=mac，在 macOS 上自动选用同族等价字体
+%      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
+%    - 若系统已安装 SimSun/SimHei/KaiTi（如 Windows 或手动安装），可将下方
+%      \documentclass 选项 fontset=mac 改为 fontset=windows，即可使用规范字体。
+%    - 西文正文：Times New Roman；代码等宽：Menlo（缺失时回退到默认字体）。
+%  编译方式：xelatex main.tex （需运行两遍以生成目录和交叉引用）
+% =============================================================================
+\documentclass[fontset=mac, 12pt, a4paper]{ctexart}
+
+% ---------- 加载通用格式化宏包（来自 Mrite format.cls 精华） ----------
+\usepackage{default-format}
+
+% ---------- 西文字体 ----------
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
+
+% ---------- 标题编号（默认模板用阿拉伯数字） ----------
+\ctexset{
+  section/number       = \arabic{section},
+  subsection/number    = \arabic{section}.\arabic{subsection},
+  subsubsection/number = \arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+}
+
+% ---------- 标题格式 ----------
+\titleformat{\section}
+  {\centering\fontsize{16pt}{19.2pt}\songti\bfseries}
+  {\arabic{section}}{1em}{}
+\titleformat{\subsection}
+  {\fontsize{14pt}{16.8pt}\songti\bfseries}
+  {\arabic{section}.\arabic{subsection}}{1em}{}
+\titleformat{\subsubsection}
+  {\fontsize{12pt}{14.4pt}\songti\bfseries}
+  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
+\titlespacing{\section}       {0pt}{1.8em}{1.0em}
+\titlespacing{\subsection}    {0pt}{1.25em}{0.65em}
+\titlespacing{\subsubsection} {0pt}{0.9em}{0.4em}
+
+% ---------- 页眉页脚（fancyhdr） ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\fontsize{10.5pt}{12.6pt}数学建模竞赛论文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 自定义命令 ----------
+% \papertitle{标题}
+\newcommand{\papertitle}[1]{%
+  \thispagestyle{empty}%
+  \begin{center}
+    {\fontsize{22pt}{26.4pt}\songti\bfseries #1}
+  \end{center}
+  \vspace{1em}
+}
+
+% \abstractcn{正文}{关键词}：摘要页（带验证标记）
+\newcommand{\abstractcn}[2]{%
+  \begin{center}{\fontsize{14pt}{16.8pt}\songti\bfseries 摘\hspace{2em}要}\end{center}
+  \vspace{0.6em}
+  #1\par
+  \vspace{0.65em}
+  \noindent{\songti\bfseries 关键词：}#2\par
+  \abstractendmarker  % 供验证脚本检测页码
+  \newpage
+}
+
+% \tocpage：目录页
+\makeatletter
+\newcommand{\tocpage}{%
+  \setcounter{page}{1}%
+  \begin{center}
+    {\fontsize{16pt}{19.2pt}\songti\bfseries 目录}
+  \end{center}
+  \vspace{1em}
+  \@starttoc{toc}%
+  \newpage
+}
+\makeatother
+
+% \referencesection：参考文献
+\newcommand{\referencesection}{%
+  \addcontentsline{toc}{section}{参考文献}%
+  \input{references}%
+}
+
+% \appendixsection：附录
+\newcommand{\appendixsection}{%
+  \section*{附录 A\quad 核心代码}%
+  \addcontentsline{toc}{section}{附录 A\quad 核心代码}%
+  \input{sections/A_code}%
+}
+
+\begin{document}
+
+% ===== 标题页 =====
+\vspace*{1.85cm}
+\papertitle{论文标题}
+
+\vspace{2.25cm}
+
+% ===== 摘要页（≤900字，必须=1页） =====
+\abstractcn{%
+  摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论%
+}{%
+  关键词1；关键词2；关键词3%
+}
+
+% ===== 目录页 =====
+\tocpage
+
+\input{sections/1_restatement}
+\input{sections/2_assumptions}
+\input{sections/3_symbols}
+\input{sections/4_problem1}
+\input{sections/5_problem2}
+\input{sections/6_problem3}
+\input{sections/7_sensitivity}
+\input{sections/8_evaluation}
+
+\newpage
+\referencesection
+\newpage
+\appendixsection
+
+\end{document}

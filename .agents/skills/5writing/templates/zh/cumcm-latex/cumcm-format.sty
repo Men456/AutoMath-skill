@@ -1,0 +1,65 @@
+% =============================================================================
+%  cumcm-format.sty — 全国大学生数学建模竞赛（CUMCM）LaTeX 格式化宏包
+%
+%  加载 common-format.sty（共享基础）并叠加 CUMCM 专属配置。
+%  通过 \usepackage{cumcm-format} 在 main.tex 中使用。
+%
+%  编译引擎：xelatex（强制）
+%  继承：common-format.sty（页面布局、caption、目录、定理环境、超链接、
+%        cleveref、TikZ、代码环境、longtable 命令、摘要验证标记）
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cumcm-format}[2026/07/13 CUMCM formatting macros]
+
+% ===== 加载共享基础 =====
+\RequirePackage{common-format}
+
+% =============================================================================
+%  CUMCM 专属配置（以下仅保留 CUMCM 特有内容，通用部分由 common-format 提供）
+% =============================================================================
+
+% ---- 思源宋体字体配置（CUMCM 官方推荐） ----
+% 字体文件位于本模板 fonts/ 子目录
+\setCJKfamilyfont{song}[%
+  Path = ./fonts/,
+  UprightFont = SourceHanSerifCN-Regular.otf,
+  BoldFont = SourceHanSerifCN-Bold.otf
+]{SourceHanSerifCN}
+
+\newcommand*{\song}{\CJKfamily{song}}
+
+% ---- 承诺书相关命令（保留接口，内容按竞赛要求填写） ----
+\newcommand*\mcm@tokens@tihao{}
+\newcommand*\mcm@tokens@baominghao{}
+\newcommand*\mcm@tokens@schoolname{}
+\newcommand*\mcm@tokens@membera{}
+\newcommand*\mcm@tokens@memberb{}
+\newcommand*\mcm@tokens@memberc{}
+\newcommand*\mcm@tokens@supervisor{}
+\newcommand*\mcm@tokens@yearinput{}
+\newcommand*\mcm@tokens@monthinput{}
+\newcommand*\mcm@tokens@dayinput{}
+
+\newcommand*\tihao[1]{\renewcommand{\mcm@tokens@tihao}{#1}}
+\newcommand*\baominghao[1]{\renewcommand{\mcm@tokens@baominghao}{#1}}
+\newcommand*\schoolname[1]{\renewcommand{\mcm@tokens@schoolname}{#1}}
+\newcommand*\membera[1]{\renewcommand{\mcm@tokens@membera}{#1}}
+\newcommand*\memberb[1]{\renewcommand{\mcm@tokens@memberb}{#1}}
+\newcommand*\memberc[1]{\renewcommand{\mcm@tokens@memberc}{#1}}
+\newcommand*\supervisor[1]{\renewcommand{\mcm@tokens@supervisor}{#1}}
+\newcommand*\yearinput[1]{\renewcommand{\mcm@tokens@yearinput}{#1}}
+\newcommand*\monthinput[1]{\renewcommand{\mcm@tokens@monthinput}{#1}}
+\newcommand*\dayinput[1]{\renewcommand{\mcm@tokens@dayinput}{#1}}
+
+% ---- 楷体配置（CUMCM 使用 simkai.ttf） ----
+\setCJKfamilyfont{kai}[AutoFakeBold]{simkai.ttf}
+\newcommand*{\kai}{\CJKfamily{kai}}
+
+% ---- 章节标题中文数字编号（CUMCM 规范："一、"非"1"） ----
+% 注：此配置与 common-format 中由 main.tex 的 \ctexset 控制的编号独立，
+%     若 main.tex 已设置 \chinese{section}，此处不冲突。
+\renewcommand\thesection{\chinese{section}、}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+\renewcommand\thesubsubsection{\thesubsection.\arabic{subsubsection}}
+
+\endinput

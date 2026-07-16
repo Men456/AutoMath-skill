@@ -1,0 +1,73 @@
+% =============================================================================
+%  6. 模型检验与分析
+%  包含：误差分析（优先5折交叉验证）+ 灵敏度分析
+%  自适应结构：如不适配实际题目，AI 自行调整
+% =============================================================================
+
+\section{模型检验与分析}
+
+为验证本文构建的模型的有效性和稳健性，进行以下检验。
+
+% ---- 误差分析 ----
+\subsection{误差分析}
+
+采用 5 折交叉验证评估模型性能，结果如下表所示。
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.16\textwidth}
+                  >{\centering\arraybackslash}p{0.16\textwidth}
+                  >{\centering\arraybackslash}p{0.16\textwidth}
+                  >{\centering\arraybackslash}p{0.16\textwidth}
+                  >{\centering\arraybackslash}p{0.16\textwidth}}
+  \caption{模型误差分析结果}
+  \label{tab:error} \\
+  \toprule
+  指标 & 训练集 & 验证集 & 测试集 & 说明 \\
+  \midrule
+  \endfirsthead
+  \caption{模型误差分析结果（续）} \\
+  \toprule
+  指标 & 训练集 & 验证集 & 测试集 & 说明 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  $R^2$ & ... & ... & ... & 决定系数 \\
+  RMSE & ... & ... & ... & 均方根误差 \\
+  MAE & ... & ... & ... & 平均绝对误差 \\
+  MAPE(\%) & ... & ... & ... & 平均绝对百分比误差 \\
+\end{longtable}
+
+如表\ref{tab:error}所示，...（分析误差结果）。
+
+% ---- 灵敏度分析 ----
+\subsection{灵敏度分析}
+
+对关键参数在基准值附近 $\pm 10\%$、$\pm 20\%$ 范围内进行扰动测试，
+观察目标函数/评价指标的变化情况。
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}}
+  \caption{灵敏度分析结果}
+  \label{tab:sensitivity} \\
+  \toprule
+  参数变化 & 指标1变化 & 指标2变化 & 灵敏度评估 \\
+  \midrule
+  \endfirsthead
+  \caption{灵敏度分析结果（续）} \\
+  \toprule
+  参数变化 & 指标1变化 & 指标2变化 & 灵敏度评估 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  基准值 & ... & ... & --- \\
+  +10\% & ... & ... & 低 \\
+  -10\% & ... & ... & 低 \\
+  +20\% & ... & ... & 中 \\
+  -20\% & ... & ... & 中 \\
+\end{longtable}
+
+如表\ref{tab:sensitivity}所示，各参数在 $\pm 20\%$ 范围内扰动时，
+【核心指标】最大变化仅【...%】，说明模型具有较强的鲁棒性。

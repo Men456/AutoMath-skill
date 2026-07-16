@@ -1,0 +1,321 @@
+% =============================================================================
+%  common-format.sty — 数学建模竞赛 LaTeX 格式化公共核心
+%
+%  本文件从 Mrite 项目 format.cls 提取所有不绑定特定竞赛的通用组件。
+%  cumcm-format.sty 和 default-format.sty 均通过
+%  \RequirePackage{common-format} 加载本文件，避免代码重复。
+%
+%  适用场景：所有中文数学建模竞赛 LaTeX 模板的公共基础。
+%  编译引擎：xelatex（强制）
+%  依赖链：common-format.sty → cumcm-format.sty / default-format.sty → main.tex
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{common-format}[2026/07/13 Shared math-modeling LaTeX formatting from Mrite]
+
+% ---------- 强制 xelatex ----------
+\RequirePackage{ifxetex}
+\RequireXeTeX
+\ifxetex\else
+  \PackageError{common-format}{You must use `xelatex' driver\MessageBreak
+    Please choose `xelatex', not `pdflatex' or `latex'.}{}
+\fi
+
+% ---------- 核心宏包（所有模板共用） ----------
+\RequirePackage{amsmath}
+\RequirePackage{amsfonts}
+\RequirePackage{amssymb}
+\RequirePackage{bm}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{bigstrut}
+\RequirePackage{bigdelim}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{geometry}
+\RequirePackage{indentfirst}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{enumitem}
+\RequirePackage{ulem}
+\RequirePackage{calc}
+\RequirePackage{url}
+\RequirePackage{listings}
+\RequirePackage{etoolbox}
+\RequirePackage[titles]{tocloft}
+\RequirePackage{titletoc}
+\RequirePackage{titlesec}
+\RequirePackage{hyperref}
+\RequirePackage{cleveref}
+
+% ---------- 页面布局 ----------
+\geometry{top=25mm, bottom=25mm, left=25mm, right=25mm}
+\renewcommand*{\baselinestretch}{1.38}
+\setlength{\parindent}{2em}
+
+% ---------- 浮动体容忍度 ----------
+\renewcommand*{\textfraction}{0.05}
+\renewcommand*{\topfraction}{0.9}
+\renewcommand*{\bottomfraction}{0.8}
+\renewcommand*{\floatpagefraction}{0.85}
+
+% ---------- 图片扩展名搜索顺序 ----------
+\DeclareGraphicsExtensions{.pdf,.eps,.jpg,.png}
+
+% ---------- 图表 caption 格式（宋体小四加粗） ----------
+\DeclareCaptionFont{cfsong}{\songti}
+\DeclareCaptionFont{cfminusfour}{\zihao{-4}}
+\captionsetup[figure]{%
+  format=hang,
+  labelsep=quad,
+  font={cfsong,cfminusfour,bf},
+  position=bottom
+}
+\captionsetup[table]{%
+  format=hang,
+  labelsep=quad,
+  font={cfsong,cfminusfour,bf},
+  position=top
+}
+
+% ---------- 列表环境 ----------
+\setlist{%
+  topsep=0.3em,
+  partopsep=0pt,
+  itemsep=0ex plus 0.1ex,
+  parsep=0pt,
+  leftmargin=1.5em,
+  rightmargin=0em,
+  labelsep=0.5em,
+  labelwidth=2em
+}
+
+% ---------- 目录格式 ----------
+\renewcommand{\cftsecdotsep}{4.5}
+\setlength{\cftbeforesecskip}{7pt}
+\setlength{\cftbeforesubsecskip}{3pt}
+\renewcommand{\cftsecfont}{\bfseries\zihao{-4}\song}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftsecdotsep}}
+\renewcommand{\cftsecaftersnumb}{\hskip.4em}
+\renewcommand{\contentsname}{目录}
+\titlecontents{section}[0em]{\songti\zihao{-4}}{\thecontentslabel\ }{}
+  {\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsection}[2em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+  {\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+\titlecontents{subsubsection}[4em]{\vspace{0.1\baselineskip}\songti\zihao{-4}}{\thecontentslabel\ }{}
+  {\hspace{.5em}\titlerule*[4pt]{$\cdot$}\contentspage}
+
+% ---------- 数学定理环境 ----------
+\newtheorem{definition}{定义}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{assumption}{假设}
+\newtheorem{conjecture}{猜想}
+\newtheorem{axiom}{公理}
+\newtheorem{principle}{定律}
+\newtheorem{problem}{问题}
+\newtheorem{example}{例}
+\newtheorem{proof}{证明}
+\newtheorem{solution}{解}
+
+% ---------- 超链接 ----------
+\hypersetup{
+  pdfstartview=FitH,
+  CJKbookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  colorlinks,
+  pdfborder=001,
+  allcolors=black,
+  breaklinks=true
+}
+\pdfstringdefDisableCommands{%
+  \def\cftdotfill{ }%
+}
+
+% ---------- cleveref 中文引用格式 ----------
+\crefformat{figure}{#2图~#1#3}
+\crefrangeformat{figure}{图~(#3#1#4)\;\~{}\;(#5#2#6)}
+\crefmultiformat{figure}{图~(#2#1#3)}{和~(#2#1#3)}{，(#2#1#3)}{和~(#2#1#3)}
+
+\crefformat{table}{#2表#1#3}
+\crefrangeformat{table}{表(#3#1#4)\;\~{}\;(#5#2#6)}
+\crefmultiformat{table}{表~(#2#1#3)}{和~(#2#1#3)}{，(#2#1#3)}{和~(#2#1#3)}
+
+\crefformat{equation}{#2~(#1#3)}
+\crefrangeformat{equation}{~(#3#1#4)\;\~{}\;(#5#2#6)}
+\crefmultiformat{equation}{~(#2#1#3)}{ 和~(#2#1#3)}{，(#2#1#3)}{ 和~(#2#1#3)}
+
+\crefformat{definition}{#2定义~#1#3}
+\crefformat{theorem}{#2定理~#1#3}
+\crefformat{lemma}{#2引理~#1#3}
+\crefformat{corollary}{#2推论~#1#3}
+\crefformat{assumption}{#2假设~#1#3}
+\crefformat{example}{#2例~#1#3}
+\crefformat{proof}{#2证明~#1#3}
+\crefformat{solution}{#2解~#1#3}
+
+% ---------- TikZ 流程图样式 ----------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+\tikzset{
+  box/.style={rectangle, draw, minimum width=3.2cm, minimum height=0.9cm, align=center},
+  arrow/.style={thick, -{Stealth}}
+}
+
+% ---------- 参考文献环境 ----------
+\newcommand{\upcite}[1]{\textsuperscript{\textsuperscript{\cite{#1}}}}
+\newcommand{\supercite}[1]{\textsuperscript{\textsuperscript{\cite{#1}}}}
+\AtBeginEnvironment{thebibliography}{%
+  \phantomsection
+  \addcontentsline{toc}{section}{\refname}
+}
+
+% ---------- 代码环境 ----------
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\lstset{
+  tabsize=4,
+  captionpos=b,
+  numbers=left,
+  numbersep=1em,
+  sensitive=true,
+  showtabs=false,
+  frame=shadowbox,
+  breaklines=true,
+  keepspaces=true,
+  showspaces=false,
+  showstringspaces=false,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{NavyBlue},
+  commentstyle=\color{codegreen},
+  numberstyle=\color{gray},
+  stringstyle=\color{PineGreen!90!black},
+  rulesepcolor=\color{red!20!green!20!blue!20}
+}
+
+% ---------- tabular 行距 ----------
+\let\cmf@oldtabular\tabular
+\let\cmf@endoldtabular\endtabular
+\renewenvironment{tabular}%
+  {\bgroup%
+   \renewcommand{\arraystretch}{1.38}%
+   \cmf@oldtabular}%
+  {\cmf@endoldtabular\egroup}
+
+% ---------- 新列类型 ----------
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+% ---------- 附录环境 ----------
+\RequirePackage[titletoc,title]{appendix}
+
+% =============================================================================
+%  Mrite 专用模板命令（所有模板共用）
+% =============================================================================
+
+% ---- 9框分析流程图（TikZ 固定模板，每框≤7字） ----
+\newcommand{\analysisflowchart}[9]{%
+  \begin{figure}[H]
+    \begin{center}
+      \begin{tikzpicture}[x=1cm, y=0.7cm]
+        \node[box] (n11) at (0, 0) {#1};
+        \node[box] (n12) at (5, 0) {#2};
+        \node[box] (n13) at (10, 0) {#3};
+        \node[box] (n22) at (5, -3) {#5};
+        \node[box] (n21) at (0, -3) {#4};
+        \node[box] (n23) at (10, -3) {#6};
+        \node[box] (n31) at (0, -6) {#7};
+        \node[box] (n32) at (5, -6) {#8};
+        \node[box] (n33) at (10, -6) {#9};
+        \draw[arrow] (n11) -- (n12);
+        \draw[arrow] (n12) -- (n13);
+        \draw[arrow] (n23) -- (n22);
+        \draw[arrow] (n22) -- (n21);
+        \draw[arrow] (n13) -- ++(0,-1.0) -| (n23);
+        \draw[arrow] (n21) -- (n31);
+        \draw[arrow] (n31) -- (n32);
+        \draw[arrow] (n32) -- (n33);
+      \end{tikzpicture}
+      \caption{}
+      \label{}
+    \end{center}
+  \end{figure}
+}
+
+% ---- longtable 2 列模板 ----
+\newcommand{\longtabletwocol}[7]{%
+  \begin{longtable}{>{\centering\arraybackslash}p{#5\textwidth}
+                    >{\centering\arraybackslash}p{#6\textwidth}}
+    \caption{#2}
+    \label{#1} \\
+    \toprule
+    #3 & #4 \\
+    \midrule
+    \endfirsthead
+    \caption{#2（续）} \\
+    \toprule
+    #3 & #4 \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    #7
+  \end{longtable}
+}
+
+% ---- 算法对比表（5 列） ----
+\newcommand{\algorithmcomparisontable}[4]{%
+  \begin{longtable}{>{\centering\arraybackslash}p{0.12\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}}
+    \caption{#2}
+    \label{#1} \\
+    \toprule
+    算法名称 & #3 \\
+    \midrule
+    \endfirsthead
+    \caption{#2（续）} \\
+    \toprule
+    算法名称 & #3 \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    #4
+  \end{longtable}
+}
+
+% ---- 预处理对比表（5 列） ----
+\newcommand{\preprocessingtable}[3]{%
+  \begin{longtable}{>{\centering\arraybackslash}p{0.12\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}
+                    >{\centering\arraybackslash}p{0.18\textwidth}}
+    \caption{#2}
+    \label{#1} \\
+    \toprule
+    指标 & 预处理前均值 & 预处理前标准差 & 预处理后均值 & 预处理后标准差 \\
+    \midrule
+    \endfirsthead
+    \caption{#2（续）} \\
+    \toprule
+    指标 & 预处理前均值 & 预处理前标准差 & 预处理后均值 & 预处理后标准差 \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    #3
+  \end{longtable}
+}
+
+% ---- 摘要验证标记（编译后由脚本读取） ----
+\newcommand{\abstractendmarker}{\label{abstract:end}}
+
+\endinput

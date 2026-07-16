@@ -1,0 +1,36 @@
+% =============================================================================
+%  default-format.sty — 通用数学建模竞赛 LaTeX 格式化宏包
+%
+%  加载 common-format.sty（共享基础），适用于非 CUMCM 专属的通用竞赛模板。
+%  通过 \usepackage{default-format} 在 main.tex 中使用。
+%
+%  与 cumcm-format.sty 的区别：
+%    - 无 CUMCM 专属封面（承诺书/编号页）相关宏
+%    - 无思源宋体字体路径硬编码
+%    - 无中文数字章节编号（使用阿拉伯数字）
+%    - 保留所有通用排版增强功能
+%
+%  编译引擎：xelatex（强制）
+%  继承：common-format.sty（页面布局、caption、目录、定理环境、超链接、
+%        cleveref、TikZ、代码环境、longtable 命令、摘要验证标记）
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{default-format}[2026/07/13 Generic math modeling formatting from Mrite]
+
+% ===== 加载共享基础 =====
+\RequirePackage{common-format}
+
+% =============================================================================
+%  通用模板专属配置（以下仅保留与 cumcm-format 的差异）
+% =============================================================================
+
+% ---- 章节标题使用阿拉伯数字（通用模板默认，非 CUMCM 的"一、二、三"） ----
+% 注：此配置由 main.tex 的 \ctexset 通过 \arabic{section} 控制，
+%     此处不覆盖，保持与 common-format 的兼容。
+
+% ---- 页眉页脚（fancyhdr） ----
+% 注：fancyhdr 由各模板的 main.tex 独立引用，此处不强制加载，
+%     以保持与 common-format 的兼容。若 main.tex 使用 fancyhdr，
+%     在 preamble 中自行 \usepackage{fancyhdr} 即可。
+
+\endinput

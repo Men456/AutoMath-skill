@@ -1,0 +1,149 @@
+% !TEX program = xelatex
+% =============================================================================
+%  全国大学生数学建模竞赛（CUMCM）LaTeX 模板
+%  基于 Mrite 项目 format.cls 精华组件 + MathModelAgent 目录架构
+%
+%  字体依赖（正文宋体 / 标题黑体 / 强调楷体）：
+%    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
+%    - 本模板默认使用 ctex 的 fontset=mac，在 macOS 上自动选用同族等价字体
+%      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
+%    - 若系统已安装 SimSun/SimHei/KaiTi（如 Windows 或手动安装），可将下方
+%      \documentclass 选项 fontset=mac 改为 fontset=windows，即可使用规范字体。
+%    - 西文正文：Times New Roman；代码等宽：Menlo（缺失时回退到默认字体）。
+%  编译方式：xelatex main.tex （需运行两遍以生成目录和交叉引用）
+% =============================================================================
+\documentclass[fontset=mac, 12pt, a4paper]{ctexart}
+
+% ---------- 加载 CUMCM 格式化宏包（来自 Mrite format.cls 精华） ----------
+\usepackage{cumcm-format}
+
+% ---------- 西文字体（加载 format 后设置，避免被覆盖） ----------
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
+
+% ---------- 标题编号 ----------
+\ctexset{
+  section/number       = \chinese{section},
+  subsection/number    = \arabic{section}.\arabic{subsection},
+  subsubsection/number = \arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+}
+
+% ---------- 标题格式 ----------
+\titleformat{\section}
+  {\centering\fontsize{17.3pt}{20.8pt}\songti\bfseries}
+  {\chinese{section}、}{1em}{}
+\titleformat{\subsection}
+  {\fontsize{14.45pt}{17.4pt}\songti\bfseries}
+  {\arabic{section}.\arabic{subsection}}{1em}{}
+\titleformat{\subsubsection}
+  {\fontsize{12.05pt}{14.5pt}\songti\bfseries}
+  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
+\titlespacing{\section}       {0pt}{1.25em}{0.82em}
+\titlespacing{\subsection}    {0pt}{1.15em}{0.55em}
+\titlespacing{\subsubsection} {0pt}{1.15em}{0.55em}
+
+% ---------- CUMCM 专用命令 ----------
+% \papertitle：论文标题
+\newcommand{\papertitle}[1]{%
+  \thispagestyle{empty}%
+  \begin{center}
+    {\fontsize{17.3pt}{22pt}\bfseries #1}
+  \end{center}
+  \vspace{1em}
+}
+
+% \abstractcn{正文}{关键词}：摘要页（带验证标记）
+\newcommand{\abstractcn}[2]{%
+  \thispagestyle{empty}%
+  \begin{center}{\fontsize{14pt}{17pt}\bfseries 摘要}\end{center}
+  #1\par
+  \vspace{1em}
+  {\heiti\bfseries 关键字：}#2\par
+  \abstractendmarker  % 供验证脚本检测页码
+  \newpage
+}
+
+% \tocpage：目录页
+\makeatletter
+\newcommand{\tocpage}{%
+  \setcounter{page}{1}%
+  \begin{center}
+    {\fontsize{17.3pt}{20.8pt}\songti\bfseries 目录}
+  \end{center}
+  \vspace{0.5em}
+  \@starttoc{toc}%
+  \newpage
+}
+\makeatother
+
+% \referencesection：参考文献
+\newcommand{\referencesection}{%
+  \addcontentsline{toc}{section}{参考文献}%
+  \input{references}%
+}
+
+% \appendixsection：附录
+\newcommand{\appendixsection}{%
+  \section*{附录 A\quad 核心代码}%
+  \addcontentsline{toc}{section}{附录 A\quad 核心代码}%
+  \input{sections/A_code}%
+}
+
+\begin{document}
+
+% ===== 封面（不编号） =====
+\papertitle{论文标题}
+
+% ===== 摘要页（不编号，≤900字，必须=1页） =====
+% 编译后验证：grep 'abstract:end' paper/论文.aux → 页数必须=1
+\abstractcn{%
+  本文针对【题目背景】问题，提出了基于【主要方法】的系统解决方案。
+
+  \textbf{针对问题一：}【按类型选模板：有数据型/无数据型/建议型，详见
+  \texttt{math\_modeling\_norms.md}】
+
+  \textbf{针对问题二：}...
+
+  \textbf{针对问题三：}...
+
+  综上，本文为【领域】问题提供了高效解决方案。%
+}{%
+  关键词1 \quad 关键词2 \quad 关键词3 \quad 关键词4 \quad 关键词5%
+}
+
+% ===== 目录页 =====
+\tocpage
+
+% ===== 正文 =====
+\input{sections/1_restatement}
+\input{sections/2_analysis}
+\input{sections/3_assumptions}
+\input{sections/4_symbols}
+
+\section{模型的建立与求解}
+
+% 问题一：拆为"分析与准备"+"建模与求解"两个子文件
+\subsection{问题一的模型的建立和求解}
+\input{sections/5_1_1_analysis_prep}
+\input{sections/5_1_2_modeling_solution}
+
+% 问题二（如有更多问题，按 N 增减，复制 5.1 并改名 5.2~5.N）
+\subsection{问题二的模型的建立和求解}
+\input{sections/5_2_1_analysis_prep}
+\input{sections/5_2_2_modeling_solution}
+
+% 问题三
+\subsection{问题三的模型的建立和求解}
+\input{sections/5_3_1_analysis_prep}
+\input{sections/5_3_2_modeling_solution}
+
+\input{sections/6_model_check}
+\input{sections/7_model_evaluation}
+\input{sections/8_improvement}
+
+\newpage
+\referencesection
+\newpage
+\appendixsection
+
+\end{document}
