@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "rootId": "__root__",
+  "objects": {
+    "__root__": {
+      "id": "__root__",
+      "type": "frame",
+      "name": "Root",
+      "parentId": null,
+      "frameId": null,
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fills": [],
+      "strokes": [],
+      "cornerRadius": 0,
+      "children": [
+        "s_mrmwkpdu_1"
+      ]
+    },
+    "s_mrmwkpdu_1": {
+      "id": "s_mrmwkpdu_1",
+      "type": "draw",
+      "name": "Draw",
+      "parentId": "__root__",
+      "frameId": null,
+      "x": 60.60777106432988,
+      "y": 35.48945181089158,
+      "width": 70.7305026144125,
+      "height": 48.17038076667603,
+      "rotation": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fills": [],
+      "strokes": [
+        {
+          "color": "currentColor",
+          "width": 2,
+          "opacity": 1,
+          "position": "center",
+          "dash": "solid"
+        }
+      ],
+      "cornerRadius": 0,
+      "children": [],
+      "points": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 70.7305026144125,
+          "y": 48.17038076667603
+        }
+      ]
+    }
+  }
+}

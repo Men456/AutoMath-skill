@@ -106,8 +106,9 @@
 }
 
 % ===== 正文 =====
-% 页码从正文第 1 页开始（摘要页不计入页码）
+% 页码从正文第 1 页开始（摘要页不计入页码），页脚居中
 \setcounter{page}{1}
+\pagestyle{plain}  % 页码页脚居中（ctexart 默认即为 plain，此处显式声明）
 \input{sections/1_restatement}
 \input{sections/2_analysis}
 \input{sections/3_assumptions}
