@@ -1,49 +1,115 @@
 % =============================================================================
 %  6. 模型检验与分析
-%  包含：误差分析（优先5折交叉验证）+ 灵敏度分析
-%  自适应结构：如不适配实际题目，AI 自行调整
+%  A 题（机理建模）：守恒量检查 + 量纲一致性 + 极限情形退化 + 数值收敛性 + 灵敏度
+%  非 A 题（预测/评价）：恢复下方注释中的交叉验证和 R²/RMSE/MAE/MAPE 模板块
 % =============================================================================
 
 \section{模型检验与分析}
 
-为验证本文构建的模型的有效性和稳健性，进行以下检验。
+为验证本文构建的模型的有效性和稳健性，从以下维度进行检验。
 
-% ---- 误差分析 ----
-\subsection{误差分析}
+% ---- 守恒量检查（A 题核心）----
+\subsection{守恒量检查}
 
-采用 5 折交叉验证评估模型性能，结果如下表所示。
+对...系统，应满足的守恒律为...（如总质量 $M=\int\rho\,\mathrm{d}V$、总能量 $E$ 等）。
+计算各时刻的守恒量偏差：
 
-\begin{longtable}{>{\centering\arraybackslash}p{0.16\textwidth}
-                  >{\centering\arraybackslash}p{0.16\textwidth}
-                  >{\centering\arraybackslash}p{0.16\textwidth}
-                  >{\centering\arraybackslash}p{0.16\textwidth}
-                  >{\centering\arraybackslash}p{0.16\textwidth}}
-  \caption{模型误差分析结果}
-  \label{tab:error} \\
+\begin{longtable}{>{\centering\arraybackslash}p{0.18\textwidth}
+                  >{\centering\arraybackslash}p{0.18\textwidth}
+                  >{\centering\arraybackslash}p{0.18\textwidth}
+                  >{\centering\arraybackslash}p{0.18\textwidth}}
+  \caption{守恒量检查}
+  \label{tab:守恒检查} \\
   \toprule
-  指标 & 训练集 & 验证集 & 测试集 & 说明 \\
+  $t$ & 守恒量理论值 & 守恒量数值值 & 相对偏差(\%) \\
   \midrule
   \endfirsthead
-  \caption{模型误差分析结果（续）} \\
+  \caption{守恒量检查（续）} \\
   \toprule
-  指标 & 训练集 & 验证集 & 测试集 & 说明 \\
+  $t$ & 守恒量理论值 & 守恒量数值值 & 相对偏差(\%) \\
   \midrule
   \endhead
   \bottomrule
   \endfoot
-  $R^2$ & ... & ... & ... & 决定系数 \\
-  RMSE & ... & ... & ... & 均方根误差 \\
-  MAE & ... & ... & ... & 平均绝对误差 \\
-  MAPE(\%) & ... & ... & ... & 平均绝对百分比误差 \\
+  ... & ... & ... & ... \\
+  ... & ... & ... & ... \\
 \end{longtable}
 
-如表\ref{tab:error}所示，...（分析误差结果）。
+由表\ref{tab:守恒检查}可知，守恒量最大相对偏差仅为...\%，满足精度要求。
+
+% ---- 量纲一致性验证 ----
+\subsection{量纲一致性验证}
+
+检查控制方程各项的量纲一致性（以 SI 基本量纲 $[M][L][T][\Theta]$ 表示）：
+\begin{longtable}{>{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.28\textwidth}
+                  >{\centering\arraybackslash}p{0.28\textwidth}}
+  \caption{量纲一致性验证}
+  \label{tab:量纲检查} \\
+  \toprule
+  方程项 & 量纲表达式 & 验证结果 \\
+  \midrule
+  \endfirsthead
+  \caption{量纲一致性验证（续）} \\
+  \toprule
+  方程项 & 量纲表达式 & 验证结果 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  $\partial .../\partial t$ & $[...]\cdot\mathrm{s}^{-1}$ & $\checkmark$ \\
+  $\nabla\cdot...$ & $[...]\cdot\mathrm{m}^{-1}$ & $\checkmark$ \\
+  ... & ... & $\checkmark$ \\
+\end{longtable}
+
+各方程项量纲一致，验证通过。
+
+% ---- 极限情形退化检查 ----
+\subsection{极限情形退化验证}
+
+将模型退化为已知解析解的简化情形，对比数值解与解析解/理论预测：
+\begin{itemize}[itemindent=2em]
+  \item 当参数 $\alpha\to 0$ 时，模型退化为...，已知解为...，数值解偏差...\%
+  \item 当参数 $\beta\to\infty$ 时，模型退化为...，已知解为...，数值解偏差...\%
+\end{itemize}
+
+极限情形下模型行为与理论预测一致。
+
+% ---- 数值收敛性 ----
+\subsection{数值收敛性验证}
+
+对时间步长和空间网格进行收敛性测试：
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.16\textwidth}
+                  >{\centering\arraybackslash}p{0.16\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}}
+  \caption{网格/步长收敛性}
+  \label{tab:收敛} \\
+  \toprule
+  网格/步长 & 规模 & 关键指标值 & 相对变化 \\
+  \midrule
+  \endfirsthead
+  \caption{网格/步长收敛性（续）} \\
+  \toprule
+  网格/步长 & 规模 & 关键指标值 & 相对变化 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  $\Delta t,\Delta x$ & ... & ... & --- \\
+  $\Delta t/2,\Delta x/2$ & ... & ... & ...\% \\
+  $\Delta t/4,\Delta x/4$ & ... & ... & ...\% \\
+\end{longtable}
+
+步长减半后结果变化 $<1\%$，表明数值解已收敛。
 
 % ---- 灵敏度分析 ----
 \subsection{灵敏度分析}
 
-对关键参数在基准值附近 $\pm 10\%$、$\pm 20\%$ 范围内进行扰动测试，
-观察目标函数/评价指标的变化情况。
+对关键物理参数（材料参数、环境参数、边界条件值）
+在基准值附近 $\pm 10\%$、$\pm 20\%$ 范围内进行扰动，
+观察核心物理量...的变化。
 
 \begin{longtable}{>{\centering\arraybackslash}p{0.22\textwidth}
                   >{\centering\arraybackslash}p{0.22\textwidth}
@@ -52,12 +118,12 @@
   \caption{灵敏度分析结果}
   \label{tab:sensitivity} \\
   \toprule
-  参数变化 & 指标1变化 & 指标2变化 & 灵敏度评估 \\
+  参数变化 & ...变化 & ...变化 & 灵敏度评估 \\
   \midrule
   \endfirsthead
   \caption{灵敏度分析结果（续）} \\
   \toprule
-  参数变化 & 指标1变化 & 指标2变化 & 灵敏度评估 \\
+  参数变化 & ...变化 & ...变化 & 灵敏度评估 \\
   \midrule
   \endhead
   \bottomrule
@@ -70,4 +136,20 @@
 \end{longtable}
 
 如表\ref{tab:sensitivity}所示，各参数在 $\pm 20\%$ 范围内扰动时，
-【核心指标】最大变化仅【...%】，说明模型具有较强的鲁棒性。
+【核心物理量】最大变化仅【...\%】，说明模型对参数扰动具有较强的鲁棒性。
+
+% ============================================================
+% ---- 以下为非 A 题的误差分析模板块（预测题需用时取消注释）----
+% \subsection{误差分析}
+% 采用 5 折交叉验证评估模型性能...
+% \begin{longtable}{...}
+%   \caption{模型误差分析结果}
+%   \label{tab:error} \\
+%   \toprule
+%   指标 & 训练集 & 验证集 & 测试集 & 说明 \\
+%   ...
+%   $R^2$ & ... & ... & ... & 决定系数 \\
+%   RMSE & ... & ... & ... & 均方根误差 \\
+%   MAE & ... & ... & ... & 平均绝对误差 \\
+%   MAPE(\%) & ... & ... & ... & 平均绝对百分比误差 \\
+% \end{longtable}

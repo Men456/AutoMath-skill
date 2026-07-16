@@ -1,29 +1,31 @@
 % =============================================================================
 %  4. 符号说明
-%  longtable 格式，2 列（符号 | 说明），居中可跨页
-%  列宽比例为 0.18+0.78 = 0.96（符合列宽公式：1.04-0.04×2=0.96）
+%  longtable 格式，3 列（符号 | 含义 | 单位/量纲），居中可跨页
+%  列宽公式：N=3 → 1.04-0.04×3=0.92，分配为 0.14+0.46+0.32
+%  A 题（机理建模）必须标注量纲；非物理量（无量纲指标、权重等）写"1"或"无量纲"
 % =============================================================================
 
 \section{符号说明}
 
-本文使用的主要符号及其含义如表\ref{tab:符号说明}所示。
+本文使用的主要符号、含义及其量纲如表\ref{tab:符号说明}所示。
 
-\begin{longtable}{>{\centering\arraybackslash}p{0.18\textwidth}
-                  >{\centering\arraybackslash}p{0.78\textwidth}}
+\begin{longtable}{>{\centering\arraybackslash}p{0.14\textwidth}
+                  >{\centering\arraybackslash}p{0.46\textwidth}
+                  >{\centering\arraybackslash}p{0.32\textwidth}}
   \caption{符号说明}
   \label{tab:符号说明} \\
   \toprule
-  符号 & 说明 \\
+  符号 & 含义 & 单位/量纲 \\
   \midrule
   \endfirsthead
   \caption{符号说明（续）} \\
   \toprule
-  符号 & 说明 \\
+  符号 & 含义 & 单位/量纲 \\
   \midrule
   \endhead
   \bottomrule
   \endfoot
-  ... & ... \\
-  ... & ... \\
-  ... & ...
+  ... & ... & ... \\
+  ... & ... & ... \\
+  ... & ... & ...
 \end{longtable}

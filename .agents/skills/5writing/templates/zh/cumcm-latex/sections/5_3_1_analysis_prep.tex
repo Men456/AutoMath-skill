@@ -1,44 +1,37 @@
 % =============================================================================
 %  5.3.1 问题三 —— 分析与准备
-%  参考 5_1_1_analysis_prep.tex 的结构填写
+%  结构同 5_1_1_analysis_prep.tex。按问题三的实际需求填充内容。
 % =============================================================================
 
 \subsubsection{具体分析}
 
-问题三要求...，属于<评价/分类/预测/优化/机理分析/建议总结>类问题。
-本问采用...方法进行求解。
+问题三要求...。本问在前两问的基础上，进一步...。
 
-首先对...进行...，接着利用...方法...，然后构建...模型...，最后通过...得到...。
-
-具体分析流程如图\ref{fig:analysis3_flow}所示。
-
-% ---- 流程图（只替换{}中文字，每框≤7字）----
-\begin{figure}[H]
-  \begin{center}
-    \begin{tikzpicture}[x=1cm, y=0.7cm]
-      \node[box] (n11) at (0, 0) {步骤1};
-      \node[box] (n12) at (5, 0) {步骤2};
-      \node[box] (n13) at (10, 0) {步骤3};
-      \node[box] (n22) at (5, -3) {步骤5};
-      \node[box] (n21) at (0, -3) {步骤4};
-      \node[box] (n23) at (10, -3) {步骤6};
-      \node[box] (n31) at (0, -6) {步骤7};
-      \node[box] (n32) at (5, -6) {步骤8};
-      \node[box] (n33) at (10, -6) {步骤9};
-      \draw[arrow] (n11) -- (n12);
-      \draw[arrow] (n12) -- (n13);
-      \draw[arrow] (n23) -- (n22);
-      \draw[arrow] (n22) -- (n21);
-      \draw[arrow] (n13) -- ++(0,-1.0) -| (n23);
-      \draw[arrow] (n21) -- (n31);
-      \draw[arrow] (n31) -- (n32);
-      \draw[arrow] (n32) -- (n33);
-    \end{tikzpicture}
-    \caption{问题三分析流程图}
-    \label{fig:analysis3_flow}
-  \end{center}
-\end{figure}
+首先分析...，
+接着建立...，
+然后求解...，
+最后验证...。
 
 \subsubsection{模型准备}
 
-% ...按需填写
+本节所需的参数延续前两问，新增以下参数（如有）：
+
+\begin{longtable}{>{\centering\arraybackslash}p{0.14\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.18\textwidth}}
+  \caption{问题三新增参数标定}
+  \label{tab:参数标定3} \\
+  \toprule
+  参数 & 符号 & 取值 & 来源 \\
+  \midrule
+  \endfirsthead
+  \caption{问题三新增参数标定（续）} \\
+  \toprule
+  参数 & 符号 & 取值 & 来源 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  ... & ... & ... & ... \\
+\end{longtable}

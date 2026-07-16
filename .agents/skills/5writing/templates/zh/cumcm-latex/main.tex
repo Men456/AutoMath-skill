@@ -1,18 +1,14 @@
 % !TEX program = xelatex
 % =============================================================================
 %  全国大学生数学建模竞赛（CUMCM）LaTeX 模板
-%  基于 Mrite 项目 format.cls 精华组件 + MathModelAgent 目录架构
+%  官方格式核对基线：CUMCM 2025 年规范（提交前请以当年官方要求复核）
 %
-%  字体依赖（正文宋体 / 标题黑体 / 强调楷体）：
-%    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
-%    - 本模板默认使用 ctex 的 fontset=mac，在 macOS 上自动选用同族等价字体
-%      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
-%    - 若系统已安装 SimSun/SimHei/KaiTi（如 Windows 或手动安装），可将下方
-%      \documentclass 选项 fontset=mac 改为 fontset=windows，即可使用规范字体。
-%    - 西文正文：Times New Roman；代码等宽：Menlo（缺失时回退到默认字体）。
-%  编译方式：xelatex main.tex （需运行两遍以生成目录和交叉引用）
+%  字体：完全由 ctex 宏包管理。默认 fontset=windows（SimSun/SimHei/KaiTi），
+%    macOS 用户改为 fontset=mac，Linux 用户改为 fontset=ubuntu 或 none。
+%  西文正文：Times New Roman；代码等宽：Menlo（缺失时回退到默认字体）。
+%  编译方式：xelatex main.tex （需运行两遍以解决交叉引用）
 % =============================================================================
-\documentclass[fontset=mac, 12pt, a4paper]{ctexart}
+\documentclass[fontset=windows, 12pt, a4paper]{ctexart}
 
 % ---------- 加载 CUMCM 格式化宏包（来自 Mrite format.cls 精华） ----------
 \usepackage{cumcm-format}
@@ -63,29 +59,27 @@
   \newpage
 }
 
-% \tocpage：目录页
-\makeatletter
-\newcommand{\tocpage}{%
-  \setcounter{page}{1}%
-  \begin{center}
-    {\fontsize{17.3pt}{20.8pt}\songti\bfseries 目录}
-  \end{center}
-  \vspace{0.5em}
-  \@starttoc{toc}%
-  \newpage
-}
-\makeatother
+% \tocpage：目录页（可选。需要目录时取消下方注释并取消正文中 \tocpage 调用）
+% \makeatletter
+% \newcommand{\tocpage}{%
+%   \setcounter{page}{1}%
+%   \begin{center}
+%     {\fontsize{17.3pt}{20.8pt}\songti\bfseries 目录}
+%   \end{center}
+%   \vspace{0.5em}
+%   \@starttoc{toc}%
+%   \newpage
+% }
+% \makeatother
 
 % \referencesection：参考文献
 \newcommand{\referencesection}{%
-  \addcontentsline{toc}{section}{参考文献}%
   \input{references}%
 }
 
 % \appendixsection：附录
 \newcommand{\appendixsection}{%
   \section*{附录 A\quad 核心代码}%
-  \addcontentsline{toc}{section}{附录 A\quad 核心代码}%
   \input{sections/A_code}%
 }
 
@@ -111,31 +105,45 @@
   关键词1 \quad 关键词2 \quad 关键词3 \quad 关键词4 \quad 关键词5%
 }
 
-% ===== 目录页 =====
-\tocpage
-
 % ===== 正文 =====
+% 页码从正文第 1 页开始（摘要页不计入页码）
+\setcounter{page}{1}
 \input{sections/1_restatement}
 \input{sections/2_analysis}
 \input{sections/3_assumptions}
 \input{sections/4_symbols}
 
 \section{模型的建立与求解}
+% ============================================================
+%  子问题数量 N 以当年题面为准（通常 3~5 问）。
+%  每问复制下方 5_X_1 和 5_X_2 模板块，改文件名中 X 为问题序号。
+%  多余的问号块直接删除，不足的问号块手动补充。
+% ============================================================
 
-% 问题一：拆为"分析与准备"+"建模与求解"两个子文件
+% ---- 问题一 ----
 \subsection{问题一的模型的建立和求解}
 \input{sections/5_1_1_analysis_prep}
 \input{sections/5_1_2_modeling_solution}
 
-% 问题二（如有更多问题，按 N 增减，复制 5.1 并改名 5.2~5.N）
+% ---- 问题二 ----
 \subsection{问题二的模型的建立和求解}
 \input{sections/5_2_1_analysis_prep}
 \input{sections/5_2_2_modeling_solution}
 
-% 问题三
+% ---- 问题三 ----
 \subsection{问题三的模型的建立和求解}
 \input{sections/5_3_1_analysis_prep}
 \input{sections/5_3_2_modeling_solution}
+
+% ---- 问题四（如需）----
+% \subsection{问题四的模型的建立和求解}
+% \input{sections/5_4_1_analysis_prep}
+% \input{sections/5_4_2_modeling_solution}
+
+% ---- 问题五（如需）----
+% \subsection{问题五的模型的建立和求解}
+% \input{sections/5_5_1_analysis_prep}
+% \input{sections/5_5_2_modeling_solution}
 
 \input{sections/6_model_check}
 \input{sections/7_model_evaluation}

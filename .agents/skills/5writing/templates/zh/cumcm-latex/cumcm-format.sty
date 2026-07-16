@@ -18,15 +18,10 @@
 %  CUMCM 专属配置（以下仅保留 CUMCM 特有内容，通用部分由 common-format 提供）
 % =============================================================================
 
-% ---- 思源宋体字体配置（CUMCM 官方推荐） ----
-% 字体文件位于本模板 fonts/ 子目录
-\setCJKfamilyfont{song}[%
-  Path = ./fonts/,
-  UprightFont = SourceHanSerifCN-Regular.otf,
-  BoldFont = SourceHanSerifCN-Bold.otf
-]{SourceHanSerifCN}
-
-\newcommand*{\song}{\CJKfamily{song}}
+% ---- 字体配置 ----
+% 字体完全由 ctex 宏包管理（\songti / \heiti / \kaishu / \fangsong），
+% 不再手动设置 CJKfamily。跨平台兼容性由 ctex 自动检测处理。
+\providecommand{\song}{\songti}   % 兼容旧引用（如 common-format.sty 的目录字体）
 
 % ---- 承诺书相关命令（保留接口，内容按竞赛要求填写） ----
 \newcommand*\mcm@tokens@tihao{}
@@ -51,9 +46,8 @@
 \newcommand*\monthinput[1]{\renewcommand{\mcm@tokens@monthinput}{#1}}
 \newcommand*\dayinput[1]{\renewcommand{\mcm@tokens@dayinput}{#1}}
 
-% ---- 楷体配置（CUMCM 使用 simkai.ttf） ----
-\setCJKfamilyfont{kai}[AutoFakeBold]{simkai.ttf}
-\newcommand*{\kai}{\CJKfamily{kai}}
+% ---- 楷体命令（兼容旧引用，实际由 ctex 的 \kaishu 提供） ----
+\providecommand{\kai}{\kaishu}
 
 % ---- 章节标题中文数字编号（CUMCM 规范："一、"非"1"） ----
 % 注：此配置与 common-format 中由 main.tex 的 \ctexset 控制的编号独立，

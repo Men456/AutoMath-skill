@@ -1,89 +1,103 @@
 % =============================================================================
 %  5.1.2 问题一 —— 建模与求解
-%  包含：模型建立（三段式：开篇引文→中间展开→总结桥接）+ 模型求解
+%  包含：模型建立（开篇引文→中间展开→总结桥接）+ 模型求解（含数值验证）
 %  模型建立和模型求解必须在同一文件——求解大量引用建立的公式/变量/参数
+%
+%  A 题（机理建模）核心要求：
+%    - 公式数量以物理推导闭环为准（不强凑数量），每式标注量纲
+%    - 控制方程 + 本构关系 + 初始/边界条件必须完整写出
+%    - 数值求解须说明：求解器、步长/网格、收敛性、守恒量检查
 % =============================================================================
 
 % ---- 模型建立 ----
 \subsubsection{模型建立}
 
 % ==== 开篇引文 ====
-针对问题一，本节将从...角度建立...模型。具体过程如下。
+针对问题一，本节将从...物理机理出发建立...模型。具体过程如下。
 
-% ==== 步骤1：<标题> ====
-\textbf{步骤1：...}
+% ==== 步骤1：物理机理分析与控制方程 ====
+\textbf{步骤1：物理机理分析与控制方程建立}
 
-首先，...。设...为...，则有：
+分析...的物理过程，确定支配该系统的物理定律（质量守恒/动量守恒/能量守恒/...）。
+设状态变量为...，控制方程为：
 \begin{equation}
-    ... = ...
+  \frac{\partial ...}{\partial t} = ...
+  \label{eq:governing}
 \end{equation}
-其中，$...$表示...。
+其中，$...$表示...（量纲：$[...]$）。
 
-将...代入...，可得：
+% ==== 步骤2：本构关系与辅助方程 ====
+\textbf{步骤2：本构关系与辅助方程}
+
+根据材料/介质的物理性质，补充本构关系：
 \begin{equation}
-    ... = ...
+  ... = ...\cdot ...
+  \label{eq:constitutive}
 \end{equation}
-进一步展开得：
-\begin{equation}
-    ... = ...
-\end{equation}
+其中，$...$为...（量纲：$[...]$）。
 
-% ==== 步骤2：<标题> ====
-\textbf{步骤2：...}
+% ==== 步骤3：初始条件与边界条件 ====
+\textbf{步骤3：初始条件与边界条件}
 
-根据...的性质，可以建立以下关系：
+\paragraph{初始条件（$t=0$）}
 \begin{equation}
-    ... = ...
-\end{equation}
-其中，$...$为...，$...$为...。
-
-由式(1)和式(2)联立可得：
-\begin{equation}
-    ... = ...
+  ...(x,0) = ...,\quad ...(x,0) = ...
+  \label{eq:IC}
 \end{equation}
 
-% ==== 步骤3：<标题> ====
-\textbf{步骤3：...}
+\paragraph{边界条件}
+\begin{align}
+  \text{在 }x=0\text{ 处（Dirichlet）：}&\quad ... = ... \label{eq:BC1}\\
+  \text{在 }x=L\text{ 处（Neumann）：}&\quad \frac{\partial ...}{\partial x} = ... \label{eq:BC2}
+\end{align}
 
-% ...（按需增加步骤，每步≥6个公式，含推导过程+变量说明）...
+% ==== 步骤4：数值求解方法建模 ====
+\textbf{步骤4：数值离散与求解方法}
 
-% ==== 步骤4：求解算法建模 ====
-\textbf{步骤4：...算法}
+采用...方法（有限差分/有限元/有限体积）对控制方程进行离散：
+\begin{equation}
+  \frac{..._{i}^{n+1} - ..._{i}^{n}}{\Delta t} = ...
+  \label{eq:discrete}
+\end{equation}
 
-% 算法流程公式
+时间步长 $\Delta t = ...$，空间步长 $\Delta x = ...$。
+刚性判断：系统特征时间尺度比为...，判断为刚性/非刚性系统。
 
 \vspace{1em}
 \begin{longtable}{>{\centering\arraybackslash}p{0.16\textwidth}
-                  >{\centering\arraybackslash}p{0.20\textwidth}
-                  >{\centering\arraybackslash}p{0.20\textwidth}
+                  >{\centering\arraybackslash}p{0.22\textwidth}
+                  >{\centering\arraybackslash}p{0.18\textwidth}
                   >{\centering\arraybackslash}p{0.20\textwidth}}
-  \caption{算法参数设置}
+  \caption{数值求解参数设置}
   \label{tab:参数1} \\
   \toprule
-  参数名 & 参数含义 & 取值 & 选取依据 \\
+  参数名 & 含义 & 取值 & 选取依据 \\
   \midrule
   \endfirsthead
-  \caption{算法参数设置（续）} \\
+  \caption{数值求解参数设置（续）} \\
   \toprule
-  参数名 & 参数含义 & 取值 & 选取依据 \\
+  参数名 & 含义 & 取值 & 选取依据 \\
   \midrule
   \endhead
   \bottomrule
   \endfoot
+  $\Delta t$ & 时间步长 & ... & CFL 条件/收敛测试 \\
+  $\Delta x$ & 空间步长 & ... & 网格无关性验证 \\
+  求解器 & 数值积分方法 & RK45/BDF/... & 刚性/精度要求 \\
   ... & ... & ... & ... \\
 \end{longtable}
 
 % ==== 总结桥接 ====
-综上所述，本节完成了...模型的建立，得到了...（目标函数/评价体系/预测模型）。接下来将基于此进行求解。
+综上所述，本节基于...物理定律，建立了由式(\ref{eq:governing})--(\ref{eq:BC2})组成的...模型，并确定了数值离散方案(\ref{eq:discrete})。接下来将基于此进行求解。
 
 % ============================================================
 % ---- 模型求解 ----
 \subsubsection{模型求解}
 
 % ==== 引文 ====
-基于上述模型，本节利用...数据进行求解。求解环境为...，核心参数如表\ref{tab:参数1}所示。
+基于上述模型与表\ref{tab:参数1}中的数值参数，本节进行求解。求解环境为 Python 3.x (scipy/numpy)，或 MATLAB R202x。
 
-% ==== 结果表格 ====
+% ==== 结果展示 ====
 求解得到以下结果：
 
 \begin{longtable}{>{\centering\arraybackslash}p{0.22\textwidth}
@@ -106,8 +120,7 @@
   ... & ... & ... & ... \\
 \end{longtable}
 
-% ==== 结果图 ====
-% 图引用示例（LaTeX 引擎）：
+% ==== 结果图（插入由 3coding-visual 生成的 PDF）====
 % \begin{figure}[H]
 %   \centering
 %   \includegraphics[width=0.8\textwidth]{../../figures/fig_q1_xxx.pdf}
